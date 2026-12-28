@@ -4,32 +4,44 @@
     <OutputType>Library</OutputType>
     <AssemblyName>AudioOutputSwitcher</AssemblyName>
     <RootNamespace>AudioOutputSwitcher</RootNamespace>
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <LangVersion>latest</LangVersion>
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <LangVersion>14</LangVersion>
     <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+
     <BeatSaberDir Condition="'$(BeatSaberDir)' == ''">D:\BSManager\BSInstances\Beat Saber</BeatSaberDir>
+    <EnableFrameworkPathOverride>true</EnableFrameworkPathOverride>
+    <FrameworkPathOverride>$(BeatSaberDir)\Beat Saber_Data\Managed</FrameworkPathOverride>
+    <MarkPackageReferencesAsExternallyResolved>false</MarkPackageReferencesAsExternallyResolved>
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="PolySharp" Version="1.15.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
     <EmbeddedResource Include="manifest.json" />
-    <EmbeddedResource Include="UI\Settings.bsml" />
+    <EmbeddedResource Include="src/Features/Settings/Settings.bsml" LogicalName="AudioOutputSwitcher.Features.Settings.Settings.bsml" />
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="0Harmony" HintPath="$(BeatSaberDir)\Libs\0Harmony.dll" Private="False" />
-    <Reference Include="IPA.Loader" HintPath="$(BeatSaberDir)\Beat Saber_Data\Managed\IPA.Loader.dll" Private="False" Condition="Exists('$(BeatSaberDir)\Beat Saber_Data\Managed\IPA.Loader.dll')" />
-    <Reference Include="IPA.Loader" HintPath="$(BeatSaberDir)\IPA\Data\Managed\IPA.Loader.dll" Private="False" Condition="!Exists('$(BeatSaberDir)\Beat Saber_Data\Managed\IPA.Loader.dll') And Exists('$(BeatSaberDir)\IPA\Data\Managed\IPA.Loader.dll')" />
+    <Reference Include="IPA.Loader" HintPath="$(BeatSaberDir)\Beat Saber_Data\Managed\IPA.Loader.dll" Private="False" />
     <Reference Include="Unity.XR.Management" HintPath="$(BeatSaberDir)\Beat Saber_Data\Managed\Unity.XR.Management.dll" Private="False" />
     <Reference Include="SiraUtil" HintPath="$(BeatSaberDir)\Plugins\SiraUtil.dll" Private="False" />
     <Reference Include="Zenject" HintPath="$(BeatSaberDir)\Beat Saber_Data\Managed\Zenject.dll" Private="False" />
     <Reference Include="Zenject-usage" HintPath="$(BeatSaberDir)\Beat Saber_Data\Managed\Zenject-usage.dll" Private="False" />
     <Reference Include="BSML" HintPath="$(BeatSaberDir)\Plugins\BSML.dll" Private="False" />
     <Reference Include="HMUI" HintPath="$(BeatSaberDir)\Beat Saber_Data\Managed\HMUI.dll" Private="False" />
-    <Reference Include="HMLib" HintPath="$(BeatSaberDir)\Beat Saber_Data\Managed\HMLib.dll" Private="False" Condition="Exists('$(BeatSaberDir)\Beat Saber_Data\Managed\HMLib.dll')" />
     <Reference Include="Unity.TextMeshPro" HintPath="$(BeatSaberDir)\Beat Saber_Data\Managed\Unity.TextMeshPro.dll" Private="False" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.CoreModule.dll" Private="False" />
     <Reference Include="UnityEngine.AudioModule" HintPath="$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.AudioModule.dll" Private="False" />
     <Reference Include="UnityEngine.UI" HintPath="$(BeatSaberDir)\Beat Saber_Data\Managed\UnityEngine.UI.dll" Private="False" />
+    <Reference Update="@(Reference->HasMetadata('HintPath'))" ExternallyResolved="true" Private="false" />
   </ItemGroup>
 </Project>
